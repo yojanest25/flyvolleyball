@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<head>
+  <title>Fly Volley</title>
+  <link rel="stylesheet" type="text/css" href="NEWFLY.css">
+  <link rel="shortcut icon" href="logo.jpg">
+</head>
+<div class="banner-container">
+  <!-- Carrusel de imágenes de fondo -->
+  <div class="banner-carrusel">
+    <div class="banner-slide">
+      <img src="IMG1.jpg" alt="Banner 1">
+    </div>
+    <div class="banner-slide">
+      <img src="IMG2 (1).jpg" alt="Banner 2">
+    </div>
+    <div class="banner-slide">
+      <img src="IMG3.jpg" alt="Banner 3">
+    </div>
+    <div class="banner-slide">
+      <img src="IMG4.jpg" alt="Banner 4">
+    </div>
+  </div>
+
+  <!-- Capa de transparencia -->
+  <div class="banner-overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>Flyvolley</h1>
+  </header>
+
+  <!-- Logo -->
+  <div class="logo">
+    <img src="logo.jpg" alt="Logo Fly Volley">
+  </div>
+</div>
+
+  <ul class="menu">
+  
+    <li><a href="NEWFLY.html">Inicio</a></li>
+    <li><a href="FLYFAR.html">Farándula</a></li>
+    <li><a href="FLYNOS.html">Nosotros</a></li>
+    <li><a href="FLYVAL.html">Perfiles</a></li>
+    <li><a href="FLYCONT.html">Contacto</a></li>
+    <li><a href="FLYST.html">Solucion Tecnologica</a></li>
+  </ul>
+
+
+
+  <div class="carrusel-container">
+    <input type="radio" name="carrusel" id="slide1" checked>
+    <input type="radio" name="carrusel" id="slide2">
+    <input type="radio" name="carrusel" id="slide3">
+
+    <div class="carrusel">
+        <div class="slide"><img src="IMG16.jpg" alt="Imagen 1"></div>
+        <div class="slide"><img src="IMG17.jpg" alt="Imagen 2"></div>
+        <div class="slide"><img src="IMG18.jpg" alt="Imagen 3"></div>
+      </div>
+
+<div class="bloque-contenido">
+<div class="texto">
+      <h1>Valores Corporativos</h1>
+      <p>🎯 Nuestros Valores Corporativos</p>
+<p><h1>1. Compromiso Social</h1></p>
+<p>Promovemos la equidad y la inclusión mediante actividades deportivas accesibles que fomentan el desarrollo integral de la juventud, especialmente en contextos vulnerables.
+</p>
+<p><h1>2. Innovación con Propósito</h1></p>
+<p>Integramos tecnología educativa y deportiva con un fin claro: mejorar la salud física, mental y emocional de los jóvenes, adaptándonos a los cambios y aprovechando las herramientas digitales.
+</p>
+<p><h1>3. Colaboración Comunitaria</h1></p>
+<p>Creemos en el poder del trabajo en equipo, tanto dentro como fuera de la cancha. Fomentamos redes de apoyo entre jóvenes, familias, docentes y líderes locales.
+</p>
+<p><h1>4. Bienestar Integral</h1></p>
+<p>Aspiramos a formar individuos saludables, resilientes y activos. No solo nos enfocamos en el cuerpo, sino también en el bienestar emocional y la autoestima.
+</p>
+<p><h1>5. Responsabilidad y Sostenibilidad</h1></p>
+<p>Actuamos con ética, transparencia y visión a largo plazo. Buscamos soluciones sostenibles que generen un impacto duradero en las comunidades.
+</p>
+<p><h1>6. Empoderamiento Juvenil</h1></p>
+<p>Damos protagonismo a los jóvenes como agentes de cambio, fortaleciendo sus capacidades físicas, sociales y digitales para que lideren su propio desarrollo.
+</p>
+
+</div>
+</div>
+<script>
+  // Script JavaScript completo para Fly Volley - Página de Valores Corporativos
+let currentLanguage = 'es';
+
+// Función para mostrar loading
+function showLoading() {
+    let loading = document.getElementById('loading');
+    if (!loading) {
+        loading = document.createElement('div');
+        loading.id = 'loading';
+        loading.innerHTML = '<p>Cargando...</p>';
+        loading.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            display: none;
+        `;
+        document.body.appendChild(loading);
+    }
+    loading.style.display = 'block';
+    loading.innerHTML = currentLanguage === 'es' ? '<p>Cargando...</p>' : '<p>Loading...</p>';
+    
+    const errorMessage = document.getElementById('errorMessage');
+    if (errorMessage) {
+        errorMessage.style.display = 'none';
+    }
+}
+
+// Función para ocultar loading
+function hideLoading() {
+    const loading = document.getElementById('loading');
+    if (loading) {
+        loading.style.display = 'none';
+    }
+}
+
+// Función para mostrar errores
+function showError(message) {
+    let errorDiv = document.getElementById('errorMessage');
+    if (!errorDiv) {
+        errorDiv = document.createElement('div');
+        errorDiv.id = 'errorMessage';
+        errorDiv.style.cssText = `
+            background: #ff4444;
+            color: white;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+        `;
+        const header = document.querySelector('header');
+        if (header && header.nextSibling) {
+            header.parentNode.insertBefore(errorDiv, header.nextSibling);
+        } else {
+            document.body.appendChild(errorDiv);
+        }
+    }
+    errorDiv.textContent = message;
+    errorDiv.style.display = 'block';
+}
+
+// Función para actualizar indicador de idioma
+function updateLanguageIndicator(lang) {
+    let indicator = document.getElementById('currentLang');
+    if (!indicator) {
+        indicator = document.createElement('div');
+        indicator.id = 'currentLang';
+        indicator.style.cssText = `
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 999;
+        `;
+        document.body.appendChild(indicator);
+    }
+    
+    if (lang === 'es') {
+        indicator.textContent = 'Idioma actual: Español';
+    } else {
+        indicator.textContent = 'Current Language: English';
+    }
+}
+
+// Función para traducir a inglés
+function translateToEnglish() {
+    if (currentLanguage === 'en') return;
+   
+    showLoading();
+   
+    setTimeout(() => {
+        try {
+            // Traducir título principal
+            const mainTitle = document.querySelector('header h1');
+            if (mainTitle) {
+                mainTitle.textContent = 'Fly Volley';
+            }
+            
+            // Traducir menú de navegación
+            const menuItems = document.querySelectorAll('.menu li a');
+            const englishMenuTexts = ['Home', 'Showbiz', 'About Us', 'Corporate Values'];
+            menuItems.forEach((link, index) => {
+                if (englishMenuTexts[index]) {
+                    link.textContent = englishMenuTexts[index];
+                }
+            });
+            
+            // Traducir título principal de valores corporativos
+            const valoresTitle = document.querySelector('.bloque-contenido .texto h1');
+            if (valoresTitle && valoresTitle.textContent === 'Valores Corporativos') {
+                valoresTitle.textContent = 'Corporate Values';
+            }
+            
+            // Traducir subtítulo con emoji
+            const paragraphs = document.querySelectorAll('.bloque-contenido .texto p');
+            paragraphs.forEach((p) => {
+                const text = p.textContent.trim();
+                
+                if (text === '🎯 Nuestros Valores Corporativos') {
+                    p.textContent = '🎯 Our Corporate Values';
+                }
+            });
+            
+            // Traducir títulos y contenidos de cada valor
+            const allElements = document.querySelectorAll('.bloque-contenido .texto h1, .bloque-contenido .texto p');
+            
+            allElements.forEach((element) => {
+                const text = element.textContent.trim();
+                
+                // Traducir títulos de valores
+                if (element.tagName === 'H1') {
+                    if (text === '1. Compromiso Social') {
+                        element.textContent = '1. Social Commitment';
+                    } else if (text === '2. Innovación con Propósito') {
+                        element.textContent = '2. Innovation with Purpose';
+                    } else if (text === '3. Colaboración Comunitaria') {
+                        element.textContent = '3. Community Collaboration';
+                    } else if (text === '4. Bienestar Integral') {
+                        element.textContent = '4. Comprehensive Well-being';
+                    } else if (text === '5. Responsabilidad y Sostenibilidad') {
+                        element.textContent = '5. Responsibility and Sustainability';
+                    } else if (text === '6. Empoderamiento Juvenil') {
+                        element.textContent = '6. Youth Empowerment';
+                    }
+                }
+                
+                // Traducir descripciones de valores
+                if (element.tagName === 'P') {
+                    if (text.includes('Promovemos la equidad y la inclusión mediante actividades')) {
+                        element.textContent = 'We promote equity and inclusion through accessible sports activities that foster the comprehensive development of youth, especially in vulnerable contexts.';
+                    } else if (text.includes('Integramos tecnología educativa y deportiva con un fin claro')) {
+                        element.textContent = 'We integrate educational and sports technology with a clear purpose: to improve the physical, mental and emotional health of young people, adapting to changes and leveraging digital tools.';
+                    } else if (text.includes('Creemos en el poder del trabajo en equipo')) {
+                        element.textContent = 'We believe in the power of teamwork, both on and off the court. We foster support networks among youth, families, teachers and local leaders.';
+                    } else if (text.includes('Aspiramos a formar individuos saludables, resilientes y activos')) {
+                        element.textContent = 'We aspire to form healthy, resilient and active individuals. We focus not only on the body, but also on emotional well-being and self-esteem.';
+                    } else if (text.includes('Actuamos con ética, transparencia y visión a largo plazo')) {
+                        element.textContent = 'We act with ethics, transparency and long-term vision. We seek sustainable solutions that generate lasting impact in communities.';
+                    } else if (text.includes('Damos protagonismo a los jóvenes como agentes de cambio')) {
+                        element.textContent = 'We give protagonism to young people as agents of change, strengthening their physical, social and digital capacities so they can lead their own development.';
+                    }
+                }
+            });
+            
+            // Traducir footer
+            const footerContact = document.querySelector('footer p');
+            if (footerContact) {
+                footerContact.innerHTML = 'Contact: flyvolleyball53@gmail.com | Phone: +57 311-604-61-28';
+            }
+            
+            const footerCopyright = document.querySelector('footer small');
+            if (footerCopyright) {
+                footerCopyright.textContent = '© 2024 Fly Volley. All rights reserved.';
+            }
+            
+            // Traducir enlaces de redes sociales
+            const socialLinks = document.querySelectorAll('.iconos-sociales a');
+            const englishSocialTexts = ['Facebook', 'Instagram', 'YouTube'];
+            socialLinks.forEach((link, index) => {
+                if (englishSocialTexts[index]) {
+                    link.textContent = englishSocialTexts[index];
+                }
+            });
+            
+            currentLanguage = 'en';
+            updateLanguageIndicator('en');
+            updateButtonStates();
+            hideLoading();
+            
+        } catch (error) {
+            hideLoading();
+            showError('Error translating to English: ' + error.message);
+        }
+    }, 1000);
+}
+
+// Función para traducir a español
+function translateToSpanish() {
+    if (currentLanguage === 'es') return;
+   
+    showLoading();
+   
+    setTimeout(() => {
+        try {
+            // Restaurar título principal
+            const mainTitle = document.querySelector('header h1');
+            if (mainTitle) {
+                mainTitle.textContent = 'flyvolley';
+            }
+            
+            // Restaurar menú de navegación
+            const menuItems = document.querySelectorAll('.menu li a');
+            const spanishMenuTexts = ['Inicio', 'Farándula', 'Nosotros', 'Valores Corporativos'];
+            menuItems.forEach((link, index) => {
+                if (spanishMenuTexts[index]) {
+                    link.textContent = spanishMenuTexts[index];
+                }
+            });
+            
+            // Restaurar título principal de valores corporativos
+            const valoresTitle = document.querySelector('.bloque-contenido .texto h1');
+            if (valoresTitle && valoresTitle.textContent === 'Corporate Values') {
+                valoresTitle.textContent = 'Valores Corporativos';
+            }
+            
+            // Restaurar subtítulo con emoji
+            const paragraphs = document.querySelectorAll('.bloque-contenido .texto p');
+            paragraphs.forEach((p) => {
+                const text = p.textContent.trim();
+                
+                if (text === '🎯 Our Corporate Values') {
+                    p.textContent = '🎯 Nuestros Valores Corporativos';
+                }
+            });
+            
+            // Restaurar títulos y contenidos de cada valor
+            const allElements = document.querySelectorAll('.bloque-contenido .texto h1, .bloque-contenido .texto p');
+            
+            allElements.forEach((element) => {
+                const text = element.textContent.trim();
+                
+                // Restaurar títulos de valores
+                if (element.tagName === 'H1') {
+                    if (text === '1. Social Commitment') {
+                        element.textContent = '1. Compromiso Social';
+                    } else if (text === '2. Innovation with Purpose') {
+                        element.textContent = '2. Innovación con Propósito';
+                    } else if (text === '3. Community Collaboration') {
+                        element.textContent = '3. Colaboración Comunitaria';
+                    } else if (text === '4. Comprehensive Well-being') {
+                        element.textContent = '4. Bienestar Integral';
+                    } else if (text === '5. Responsibility and Sustainability') {
+                        element.textContent = '5. Responsabilidad y Sostenibilidad';
+                    } else if (text === '6. Youth Empowerment') {
+                        element.textContent = '6. Empoderamiento Juvenil';
+                    }
+                }
+                
+                // Restaurar descripciones de valores
+                if (element.tagName === 'P') {
+                    if (text.includes('We promote equity and inclusion through accessible')) {
+                        element.textContent = 'Promovemos la equidad y la inclusión mediante actividades deportivas accesibles que fomentan el desarrollo integral de la juventud, especialmente en contextos vulnerables.';
+                    } else if (text.includes('We integrate educational and sports technology')) {
+                        element.textContent = 'Integramos tecnología educativa y deportiva con un fin claro: mejorar la salud física, mental y emocional de los jóvenes, adaptándonos a los cambios y aprovechando las herramientas digitales.';
+                    } else if (text.includes('We believe in the power of teamwork')) {
+                        element.textContent = 'Creemos en el poder del trabajo en equipo, tanto dentro como fuera de la cancha. Fomentamos redes de apoyo entre jóvenes, familias, docentes y líderes locales.';
+                    } else if (text.includes('We aspire to form healthy, resilient and active')) {
+                        element.textContent = 'Aspiramos a formar individuos saludables, resilientes y activos. No solo nos enfocamos en el cuerpo, sino también en el bienestar emocional y la autoestima.';
+                    } else if (text.includes('We act with ethics, transparency and long-term vision')) {
+                        element.textContent = 'Actuamos con ética, transparencia y visión a largo plazo. Buscamos soluciones sostenibles que generen un impacto duradero en las comunidades.';
+                    } else if (text.includes('We give protagonism to young people as agents')) {
+                        element.textContent = 'Damos protagonismo a los jóvenes como agentes de cambio, fortaleciendo sus capacidades físicas, sociales y digitales para que lideren su propio desarrollo.';
+                    }
+                }
+            });
+            
+            // Restaurar footer
+            const footerContact = document.querySelector('footer p');
+            if (footerContact) {
+                footerContact.innerHTML = 'Contacto: flyvolleyball53@gmail.com| Teléfono: +57 311-604-61-28';
+            }
+            
+            const footerCopyright = document.querySelector('footer small');
+            if (footerCopyright) {
+                footerCopyright.textContent = '© 2024 Fly Volley. Todos los derechos reservados.';
+            }
+            
+            // Restaurar enlaces de redes sociales
+            const socialLinks = document.querySelectorAll('.iconos-sociales a');
+            const spanishSocialTexts = ['Facebook', 'Instagram', 'YouTube'];
+            socialLinks.forEach((link, index) => {
+                if (spanishSocialTexts[index]) {
+                    link.textContent = spanishSocialTexts[index];
+                }
+            });
+            
+            currentLanguage = 'es';
+            updateLanguageIndicator('es');
+            updateButtonStates();
+            hideLoading();
+            
+        } catch (error) {
+            hideLoading();
+            showError('Error al traducir al español: ' + error.message);
+        }
+    }, 1000);
+}
+
+// Función para actualizar estados de botones
+function updateButtonStates() {
+    const toEnglishBtn = document.getElementById('toEnglishBtn');
+    const toSpanishBtn = document.getElementById('toSpanishBtn');
+   
+    if (toEnglishBtn && toSpanishBtn) {
+        if (currentLanguage === 'es') {
+            toEnglishBtn.style.opacity = '1';
+            toSpanishBtn.style.opacity = '0.6';
+            toEnglishBtn.style.pointerEvents = 'auto';
+            toSpanishBtn.style.pointerEvents = 'none';
+        } else {
+            toEnglishBtn.style.opacity = '0.6';
+            toSpanishBtn.style.opacity = '1';
+            toEnglishBtn.style.pointerEvents = 'none';
+            toSpanishBtn.style.pointerEvents = 'auto';
+        }
+    }
+}
+
+// Función para crear botones de traducción si no existen
+function createTranslationButtons() {
+    if (!document.getElementById('toEnglishBtn')) {
+        const buttonContainer = document.createElement('div');
+        buttonContainer.style.cssText = `
+            position: fixed;
+            top: 60px;
+            right: 10px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        `;
+        
+        const englishBtn = document.createElement('button');
+        englishBtn.id = 'toEnglishBtn';
+        englishBtn.textContent = 'EN';
+        englishBtn.onclick = translateToEnglish;
+        englishBtn.style.cssText = `
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        `;
+        
+        const spanishBtn = document.createElement('button');
+        spanishBtn.id = 'toSpanishBtn';
+        spanishBtn.textContent = 'ES';
+        spanishBtn.onclick = translateToSpanish;
+        spanishBtn.style.cssText = `
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        `;
+        
+        // Agregar efectos hover
+        englishBtn.addEventListener('mouseenter', function() {
+            if (this.style.pointerEvents !== 'none') {
+                this.style.background = '#0056b3';
+                this.style.transform = 'translateY(-1px)';
+            }
+        });
+        
+        englishBtn.addEventListener('mouseleave', function() {
+            this.style.background = '#007bff';
+            this.style.transform = 'translateY(0)';
+        });
+        
+        spanishBtn.addEventListener('mouseenter', function() {
+            if (this.style.pointerEvents !== 'none') {
+                this.style.background = '#0056b3';
+                this.style.transform = 'translateY(-1px)';
+            }
+        });
+        
+        spanishBtn.addEventListener('mouseleave', function() {
+            this.style.background = '#007bff';
+            this.style.transform = 'translateY(0)';
+        });
+        
+        buttonContainer.appendChild(englishBtn);
+        buttonContainer.appendChild(spanishBtn);
+        document.body.appendChild(buttonContainer);
+    }
+}
+
+// Función de inicialización
+function initializeTranslation() {
+    createTranslationButtons();
+    updateLanguageIndicator('es');
+    updateButtonStates();
+}
+
+// Inicializar cuando el DOM esté listo
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeTranslation);
+} else {
+    initializeTranslation();
+}
+</script>
+
+<footer>
+    <div class="iconos-sociales">
+      <img src="IMG32.png" width="20" height="20">  <a href="#" title="Facebook"> Facebook</a>
+      <img src="IMG29.jpg"width="20" height="20"> <a href="https://www.instagram.com/fly_volley_/" title="Instagram">Instagram</a>
+      <img src="IMG31.png" width="20" height="20"><a href="#" title="YouTube">YouTube</a>
+    </div>
+    <p>Contacto: flyvolleyball53@gmail.com| Teléfono: +57 311-604-61-28</p>
+    <small>&copy; 2024 Fly Volley. Todos los derechos reservados.</small>
+  </footer>
+
+</body>
